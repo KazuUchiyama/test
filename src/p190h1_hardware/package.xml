@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>p190h1_hardware</name>
+  <version>0.1.0</version>
+  <description>P190H1 球面 1 モーター 3 自由度関節の ros2_control ハードウェアプラグイン（SPI でドライバ基板 4 枚を 1 kHz 駆動）</description>
+  <maintainer email="maintainer@example.com">P190H1 開発</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>eigen</depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

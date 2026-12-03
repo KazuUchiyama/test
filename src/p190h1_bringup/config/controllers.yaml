@@ -1,0 +1,29 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz。read（SPI 通信・姿勢推定）→ コントローラ → write（電流配分）を 1 ms ごと
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    position_controller:      # 角度指令（そのまま目標にする）
+      type: forward_command_controller/ForwardCommandController
+    trajectory_controller:    # 角度指令（軌道で補間しながら動かす）
+      type: joint_trajectory_controller/JointTrajectoryController
+    effort_controller:        # トルク指令
+      type: forward_command_controller/ForwardCommandController
+
+position_controller:
+  ros__parameters:
+    joints: [j_x, j_y, j_z]
+    interface_name: position
+
+effort_controller:
+  ros__parameters:
+    joints: [j_x, j_y, j_z]
+    interface_name: effort
+
+trajectory_controller:
+  ros__parameters:
+    joints: [j_x, j_y, j_z]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    allow_partial_joints_goal: false

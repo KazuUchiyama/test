@@ -1,0 +1,7 @@
+<library path="p190h1_hardware">
+  <class name="p190h1_hardware/P190H1System"
+         type="p190h1_hardware::P190H1System"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>P190H1 球面 3 自由度関節（96 コイル・ホール素子 30 個）</description>
+  </class>
+</library>
